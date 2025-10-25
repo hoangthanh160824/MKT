@@ -1,20 +1,20 @@
 """
-Thread-Safe Singleton Implementation
+Implementation Singleton Thread-Safe
 
-This module demonstrates a production-ready singleton pattern with thread-safety
-guarantees. It uses locks and double-checked locking pattern to ensure that only
-one instance is created even when accessed by multiple threads simultaneously.
+Module này demo về Singleton pattern sẵn sàng cho production với đảm bảo
+thread-safety. Nó sử dụng lock và double-checked locking pattern để đảm bảo chỉ
+một instance được tạo ngay cả khi được truy cập bởi nhiều thread đồng thời.
 
-Use this implementation for:
-- Production applications
-- Multi-threaded environments
-- Any situation where thread-safety is required
+Dùng implementation này cho:
+- Ứng dụng production
+- Môi trường multi-threaded
+- Bất kỳ tình huống nào cần thread-safety
 
 Pattern: Double-Checked Locking
-1. Check if instance exists (first check - no lock needed)
-2. If not, acquire lock
-3. Check again if instance exists (second check - prevent race condition)
-4. If still not exists, create instance
+1. Kiểm tra xem instance tồn tại (kiểm tra lần 1 - không cần lock)
+2. Nếu chưa, acquire lock
+3. Kiểm tra lại xem instance tồn tại (kiểm tra lần 2 - ngăn race condition)
+4. Nếu vẫn chưa tồn tại, tạo instance
 5. Release lock
 """
 
@@ -25,26 +25,26 @@ from typing import Optional, Tuple, List
 
 class ThreadSafeSingleton:
     """
-    Thread-safe singleton implementation using double-checked locking.
+    Implementation Singleton thread-safe sử dụng double-checked locking.
 
-    This implementation guarantees that only one instance exists even when
-    multiple threads try to access the singleton simultaneously. It uses
-    the double-checked locking pattern to minimize lock overhead.
+    Implementation này đảm bảo chỉ có một instance tồn tại ngay cả khi
+    nhiều thread cố gắng truy cập Singleton đồng thời. Nó sử dụng
+    double-checked locking pattern để giảm thiểu lock overhead.
 
-    Why Double-Checked Locking?
-    - First check: Avoid acquiring lock if instance already exists (performance)
-    - Lock: Ensure only one thread can create instance
-    - Second check: Prevent race condition where multiple threads passed first check
+    Tại Sao Double-Checked Locking?
+    - Kiểm tra lần 1: Tránh acquire lock nếu instance đã tồn tại (performance)
+    - Lock: Đảm bảo chỉ một thread có thể tạo instance
+    - Kiểm tra lần 2: Ngăn race condition khi nhiều thread đã qua kiểm tra lần 1
 
     Attributes:
-        _instance: Class variable storing the singleton instance
-        _lock: Threading lock for synchronization
-        created_at: Timestamp when instance was created
-        access_count: Total number of accesses
-        thread_access_log: Log of (thread_id, timestamp) tuples
+        _instance: Class variable lưu trữ Singleton instance
+        _lock: Threading lock cho synchronization
+        created_at: Timestamp khi instance được tạo
+        access_count: Tổng số lần truy cập
+        thread_access_log: Log của các tuple (thread_id, timestamp)
 
     Thread Safety: ✅ THREAD-SAFE
-        Multiple threads can safely call get_instance() simultaneously.
+        Nhiều thread có thể gọi get_instance() đồng thời một cách an toàn.
     """
 
     # Class variables
@@ -53,26 +53,26 @@ class ThreadSafeSingleton:
 
     def __new__(cls):
         """
-        Control instance creation with thread-safe double-checked locking.
+        Kiểm soát việc tạo instance với double-checked locking thread-safe.
 
-        This implementation ensures thread-safety:
-        1. Fast path: If instance exists, return immediately (no lock)
-        2. Slow path: Acquire lock, check again, create if needed
+        Implementation này đảm bảo thread-safety:
+        1. Fast path: Nếu instance tồn tại, trả về ngay (không lock)
+        2. Slow path: Acquire lock, kiểm tra lại, tạo nếu cần
 
         Returns:
-            The singleton instance (thread-safe)
+            Singleton instance (thread-safe)
         """
-        # First check (no lock - fast path for when instance already exists)
+        # Kiểm tra lần 1 (không lock - fast path khi instance đã tồn tại)
         if cls._instance is None:
-            # Acquire lock for thread-safe instance creation
+            # Acquire lock để tạo instance thread-safe
             with cls._lock:
-                # Second check (with lock - prevent race condition)
-                # This is crucial! Between first check and acquiring lock,
-                # another thread might have created the instance.
+                # Kiểm tra lần 2 (với lock - ngăn race condition)
+                # Điều này rất quan trọng! Giữa kiểm tra lần 1 và acquire lock,
+                # thread khác có thể đã tạo instance.
                 if cls._instance is None:
-                    # Actually create the instance
+                    # Thực sự tạo instance
                     cls._instance = super().__new__(cls)
-                    # Initialize instance attributes
+                    # Khởi tạo instance attributes
                     cls._instance.created_at = datetime.now()
                     cls._instance.access_count = 0
                     cls._instance.thread_access_log: List[Tuple[int, datetime]] = []
@@ -81,13 +81,13 @@ class ThreadSafeSingleton:
     @classmethod
     def get_instance(cls) -> 'ThreadSafeSingleton':
         """
-        Get the singleton instance (thread-safe).
+        Lấy Singleton instance (thread-safe).
 
-        This method is thread-safe and can be called from multiple threads
-        simultaneously without risk of creating multiple instances.
+        Phương thức này thread-safe và có thể được gọi từ nhiều thread
+        đồng thời mà không có nguy cơ tạo nhiều instance.
 
         Returns:
-            The singleton instance
+            Singleton instance
 
         Example:
             >>> import threading
@@ -96,12 +96,12 @@ class ThreadSafeSingleton:
             ...     print(f"Thread {threading.current_thread().ident}: {id(instance)}")
             >>> threads = [threading.Thread(target=worker) for _ in range(10)]
             >>> [t.start() for t in threads]
-            # All threads will print the same instance ID!
+            # Tất cả thread sẽ in ra cùng một instance ID!
         """
         if cls._instance is None:
             cls._instance = cls()
 
-        # Log access with thread information (thread-safe)
+        # Log truy cập với thông tin thread (thread-safe)
         with cls._lock:
             cls._instance.access_count += 1
             cls._instance.thread_access_log.append(
@@ -113,26 +113,26 @@ class ThreadSafeSingleton:
     @classmethod
     def reset_instance(cls) -> None:
         """
-        Reset the singleton instance (thread-safe, for testing only).
+        Reset Singleton instance (thread-safe, chỉ cho testing).
 
-        WARNING: Only use in tests. Acquires lock to ensure thread-safety.
+        CẢNH BÁO: Chỉ dùng trong test. Acquire lock để đảm bảo thread-safety.
 
         Post-condition:
-            _instance is None
-            Next get_instance() call creates new instance
+            _instance là None
+            Lần gọi get_instance() tiếp theo tạo instance mới
         """
         with cls._lock:
             cls._instance = None
 
     def get_instance_info(self) -> dict:
         """
-        Get information about this singleton instance (thread-safe).
+        Lấy thông tin về Singleton instance này (thread-safe).
 
         Returns:
-            Dictionary containing instance metadata
+            Dictionary chứa metadata của instance
 
         Thread Safety:
-            Acquires lock when reading access log to prevent race conditions
+            Acquire lock khi đọc access log để ngăn race condition
         """
         with self._lock:
             return {
@@ -145,18 +145,18 @@ class ThreadSafeSingleton:
 
     def get_access_statistics(self) -> dict:
         """
-        Get detailed access statistics including thread information.
+        Lấy thống kê truy cập chi tiết bao gồm thông tin thread.
 
         Returns:
-            Dictionary with:
-                - total_accesses: Total number of accesses
-                - unique_threads: Number of different threads that accessed instance
-                - first_access: Timestamp of first access
-                - last_access: Timestamp of most recent access
-                - thread_breakdown: Dict mapping thread ID to access count
+            Dictionary với:
+                - total_accesses: Tổng số lần truy cập
+                - unique_threads: Số lượng thread khác nhau đã truy cập instance
+                - first_access: Timestamp của lần truy cập đầu tiên
+                - last_access: Timestamp của lần truy cập gần nhất
+                - thread_breakdown: Dict ánh xạ thread ID đến số lần truy cập
 
         Thread Safety:
-            Acquires lock to ensure consistent snapshot of statistics
+            Acquire lock để đảm bảo snapshot nhất quán của thống kê
         """
         with self._lock:
             if not self.thread_access_log:
@@ -168,7 +168,7 @@ class ThreadSafeSingleton:
                     'thread_breakdown': {}
                 }
 
-            # Count accesses per thread
+            # Đếm số lần truy cập mỗi thread
             thread_breakdown = {}
             for thread_id, _ in self.thread_access_log:
                 thread_breakdown[thread_id] = thread_breakdown.get(thread_id, 0) + 1
@@ -197,37 +197,37 @@ class ThreadSafeSingleton:
                 f"access_count={self.access_count})")
 
 
-# Module-level convenience function
+# Hàm tiện ích ở cấp module
 def get_thread_safe_singleton() -> ThreadSafeSingleton:
     """
-    Module-level function to get the thread-safe singleton instance.
+    Hàm cấp module để lấy thread-safe Singleton instance.
 
     Returns:
-        The ThreadSafeSingleton instance
+        ThreadSafeSingleton instance
     """
     return ThreadSafeSingleton.get_instance()
 
 
 if __name__ == "__main__":
-    # Quick self-test
+    # Self-test nhanh
     import time
 
     print("ThreadSafeSingleton Self-Test")
     print("=" * 50)
 
-    # Test 1: Basic functionality
+    # Test 1: Chức năng cơ bản
     s1 = ThreadSafeSingleton.get_instance()
     s2 = ThreadSafeSingleton.get_instance()
     print(f"Instance 1 ID: {id(s1)}")
     print(f"Instance 2 ID: {id(s2)}")
-    print(f"Same instance: {id(s1) == id(s2)}")
+    print(f"Cùng instance: {id(s1) == id(s2)}")
 
     # Test 2: Thread-safety
-    print("\nThread-Safety Test (launching 20 threads):")
+    print("\nTest Thread-Safety (khởi chạy 20 thread):")
     instances = []
 
     def worker(worker_id):
-        time.sleep(0.001 * worker_id)  # Stagger threads slightly
+        time.sleep(0.001 * worker_id)  # Làm các thread lệch nhau một chút
         instance = ThreadSafeSingleton.get_instance()
         instances.append(id(instance))
 
@@ -235,16 +235,16 @@ if __name__ == "__main__":
     [t.start() for t in threads]
     [t.join() for t in threads]
 
-    # All instances should have the same ID
+    # Tất cả instance nên có cùng ID
     unique_ids = set(instances)
-    print(f"Unique instance IDs: {len(unique_ids)}")
-    print(f"All threads got same instance: {len(unique_ids) == 1}")
+    print(f"Số instance ID duy nhất: {len(unique_ids)}")
+    print(f"Tất cả thread đều nhận cùng instance: {len(unique_ids) == 1}")
 
-    # Test 3: Statistics
+    # Test 3: Thống kê
     stats = s1.get_access_statistics()
-    print("\nAccess Statistics:")
-    print(f"  Total accesses: {stats['total_accesses']}")
-    print(f"  Unique threads: {stats['unique_threads']}")
-    print(f"  Thread breakdown: {stats['thread_breakdown']}")
+    print("\nThống Kê Truy Cập:")
+    print(f"  Tổng số lần truy cập: {stats['total_accesses']}")
+    print(f"  Số thread duy nhất: {stats['unique_threads']}")
+    print(f"  Phân bổ thread: {stats['thread_breakdown']}")
 
-    print("\n✓ ThreadSafeSingleton working correctly (multi-threaded)")
+    print("\n✓ ThreadSafeSingleton hoạt động đúng (multi-threaded)")

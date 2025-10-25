@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 """
-Basic Singleton Demonstration Runner
+Chương Trình Demo Singleton Cơ Bản
 
-This script runs demonstrations of basic singleton behavior, including:
-- Instance identity verification
-- State sharing across references
-- Comparison with thread-safe implementation
+Script này chạy các demo về hành vi Singleton cơ bản, bao gồm:
+- Xác minh định danh instance
+- Chia sẻ state giữa các tham chiếu
+- So sánh với implementation thread-safe
 
-Run this script to see the singleton pattern in action!
+Chạy script này để thấy Singleton pattern hoạt động!
 """
 
 import sys
 from pathlib import Path
 
-# Add project root to path to enable imports
+# Thêm project root vào path để enable import
 project_root = Path(__file__).parent.parent
 sys.path.insert(0, str(project_root))
 
@@ -21,49 +21,49 @@ from Source.demos.demo_basic import run_all_basic_demos
 
 
 def main():
-    """Main entry point for basic singleton demonstrations."""
+    """Điểm khởi đầu chính cho demo Singleton cơ bản."""
     print("\n" + "=" * 70)
-    print("  SINGLETON PATTERN DEMONSTRATION - Basic Behavior")
+    print("  DEMO VỀ SINGLETON PATTERN - Hành Vi Cơ Bản")
     print("=" * 70)
-    print("\nThis demonstration will show you:")
-    print("  • How singleton ensures only one instance exists")
-    print("  • How state is shared across all references")
-    print("  • The difference between basic and thread-safe singletons")
-    print("\nWatch the output carefully to understand the pattern!\n")
+    print("\nDemo này sẽ cho bạn thấy:")
+    print("  • Singleton đảm bảo chỉ có một instance tồn tại như thế nào")
+    print("  • State được chia sẻ giữa tất cả các tham chiếu như thế nào")
+    print("  • Sự khác biệt giữa Singleton cơ bản và thread-safe")
+    print("\nHãy theo dõi kỹ output để hiểu pattern!\n")
 
-    input("Press Enter to start the demonstrations...")
+    input("Nhấn Enter để bắt đầu demo...")
 
     try:
         run_all_basic_demos()
 
         print("\n" + "=" * 70)
-        print("  KEY TAKEAWAYS")
+        print("  ĐIỂM CHÍNH CẦN GHI NHỚ")
         print("=" * 70)
-        print("\n1. Singleton Pattern Purpose:")
-        print("   → Ensures only ONE instance of a class exists")
-        print("   → Provides global access to that instance\n")
+        print("\n1. Mục Đích Singleton Pattern:")
+        print("   → Đảm bảo chỉ có MỘT instance của một class tồn tại")
+        print("   → Cung cấp quyền truy cập toàn cục đến instance đó\n")
 
-        print("2. Instance Identity:")
-        print("   → All variables referencing the singleton point to same object")
+        print("2. Định Danh Instance:")
+        print("   → Tất cả biến tham chiếu đến Singleton đều trỏ đến cùng object")
         print("   → id(instance1) == id(instance2) == id(instance3)\n")
 
-        print("3. State Sharing:")
-        print("   → Changes to singleton state are visible everywhere")
-        print("   → No need to pass instance around as parameter\n")
+        print("3. Chia Sẻ State:")
+        print("   → Thay đổi state của Singleton được thấy ở mọi nơi")
+        print("   → Không cần truyền instance như một parameter\n")
 
         print("4. Thread Safety:")
-        print("   → BasicSingleton: Simple but NOT thread-safe")
-        print("   → ThreadSafeSingleton: More complex but production-ready\n")
+        print("   → BasicSingleton: Đơn giản nhưng KHÔNG thread-safe")
+        print("   → ThreadSafeSingleton: Phức tạp hơn nhưng sẵn sàng cho production\n")
 
         print("=" * 70)
-        print("\nNext Steps:")
-        print("  • Run 'python Executable/run_threading_demo.py' for thread-safety demo")
-        print("  • Read 'Doc/singleton_pattern.md' for detailed explanation")
-        print("  • Study source code in 'Source/singletons/' directory")
+        print("\nBước Tiếp Theo:")
+        print("  • Chạy 'python Executable/run_threading_demo.py' cho demo về thread-safety")
+        print("  • Đọc 'Doc/singleton_pattern.md' để hiểu chi tiết")
+        print("  • Nghiên cứu source code trong thư mục 'Source/singletons/'")
         print("\n")
 
     except Exception as e:
-        print(f"\n✗ Error running demonstrations: {e}")
+        print(f"\n✗ Lỗi khi chạy demo: {e}")
         import traceback
         traceback.print_exc()
         return 1

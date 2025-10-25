@@ -1,8 +1,8 @@
 """
-Threading Demonstration Module
+Module Demo về Threading
 
-This module demonstrates thread-safety of singleton implementations
-by spawning multiple threads that access singletons simultaneously.
+Module này demo về thread-safety của các implementation Singleton
+bằng cách spawn nhiều thread truy cập Singleton đồng thời.
 """
 
 import threading
@@ -12,7 +12,7 @@ from Source.singletons.thread_safe_singleton import ThreadSafeSingleton
 
 
 def print_header(title: str) -> None:
-    """Print a formatted header for demonstration sections."""
+    """In header được format cho các phần demo."""
     print("\n" + "=" * 60)
     print(f"  {title}")
     print("=" * 60 + "\n")
@@ -20,103 +20,103 @@ def print_header(title: str) -> None:
 
 def demonstrate_thread_safe_access():
     """
-    Demonstrate thread-safe singleton with multiple threads.
+    Demo Singleton thread-safe với nhiều thread.
 
-    Spawns 20 threads that all try to access the singleton simultaneously.
-    All threads should receive the same instance.
+    Spawn 20 thread đều cố gắng truy cập Singleton đồng thời.
+    Tất cả thread nên nhận được cùng một instance.
     """
-    print_header("DEMONSTRATION: Thread-Safe Singleton Access")
+    print_header("DEMO: Truy Cập Thread-Safe Singleton")
 
-    # Reset to start fresh
+    # Reset để bắt đầu mới
     ThreadSafeSingleton.reset_instance()
 
-    print("This demonstration will:")
-    print("  1. Spawn 20 concurrent threads")
-    print("  2. Each thread will access ThreadSafeSingleton")
-    print("  3. Collect the instance ID from each thread")
-    print("  4. Verify all threads got the SAME instance\n")
+    print("Demo này sẽ:")
+    print("  1. Spawn 20 thread đồng thời")
+    print("  2. Mỗi thread sẽ truy cập ThreadSafeSingleton")
+    print("  3. Thu thập instance ID từ mỗi thread")
+    print("  4. Xác minh tất cả thread đều nhận CÙNG instance\n")
 
-    # Collect instance IDs from threads
+    # Thu thập instance ID từ các thread
     instance_ids: List[int] = []
-    lock = threading.Lock()  # For thread-safe list append
+    lock = threading.Lock()  # Cho việc append list thread-safe
 
     def worker(thread_num: int):
-        """Worker function run by each thread."""
-        # Add small delay to increase chance of concurrency
+        """Hàm worker chạy bởi mỗi thread."""
+        # Thêm delay nhỏ để tăng khả năng đồng thời
         time.sleep(0.001 * thread_num)
 
-        # Get singleton instance
+        # Lấy Singleton instance
         instance = ThreadSafeSingleton.get_instance()
         instance_id = id(instance)
 
-        # Thread-safe append
+        # Append thread-safe
         with lock:
             instance_ids.append(instance_id)
 
-        # Print from thread (output may be interleaved)
+        # In từ thread (output có thể xen kẽ)
         thread_id = threading.current_thread().ident
         print(f"  Thread {thread_num:2d} (ID: {thread_id}): Instance ID = {instance_id}")
 
-    # Create and start threads
-    print("Starting 20 threads...\n")
+    # Tạo và start thread
+    print("Đang khởi động 20 thread...\n")
     threads = [threading.Thread(target=worker, args=(i,)) for i in range(20)]
 
     start_time = time.time()
     for thread in threads:
         thread.start()
 
-    # Wait for all threads to complete
+    # Đợi tất cả thread hoàn thành
     for thread in threads:
         thread.join()
 
     elapsed_time = time.time() - start_time
 
-    # Analyze results
-    print(f"\nAll threads completed in {elapsed_time:.4f} seconds")
-    print(f"\nResults:")
-    print(f"  Total threads: {len(instance_ids)}")
-    print(f"  Unique instance IDs: {len(set(instance_ids))}")
-    print(f"  All same instance: {len(set(instance_ids)) == 1}")
+    # Phân tích kết quả
+    print(f"\nTất cả thread hoàn thành trong {elapsed_time:.4f} giây")
+    print(f"\nKết quả:")
+    print(f"  Tổng số thread: {len(instance_ids)}")
+    print(f"  Số instance ID duy nhất: {len(set(instance_ids))}")
+    print(f"  Tất cả đều là cùng instance: {len(set(instance_ids)) == 1}")
 
     if len(set(instance_ids)) == 1:
-        print("\n✓ SUCCESS: All threads received the SAME instance!")
-        print("  The singleton is thread-safe.\n")
+        print("\n✓ THÀNH CÔNG: Tất cả thread nhận được CÙNG instance!")
+        print("  Singleton là thread-safe.\n")
     else:
-        print("\n✗ FAILURE: Threads received DIFFERENT instances!")
-        print("  This should not happen with ThreadSafeSingleton.\n")
+        print("\n✗ THẤT BẠI: Các thread nhận được instance KHÁC NHAU!")
+        print("  Điều này không nên xảy ra với ThreadSafeSingleton.\n")
 
-    # Show statistics
+    # Hiển thị thống kê
     instance = ThreadSafeSingleton.get_instance()
     stats = instance.get_access_statistics()
-    print("Singleton statistics:")
-    print(f"  Total accesses: {stats['total_accesses']}")
-    print(f"  Unique threads: {stats['unique_threads']}")
-    print(f"  Thread breakdown: {len(stats['thread_breakdown'])} threads\n")
+    print("Thống kê Singleton:")
+    print(f"  Tổng số lần truy cập: {stats['total_accesses']}")
+    print(f"  Số thread duy nhất: {stats['unique_threads']}")
+    print(f"  Phân bổ thread: {len(stats['thread_breakdown'])} thread\n")
 
 
 def demonstrate_concurrent_state_access():
     """
-    Demonstrate that state remains consistent across concurrent access.
+    Demo rằng state vẫn nhất quán qua việc truy cập đồng thời.
 
-    Multiple threads reading and verifying the same singleton state.
+    Nhiều thread đọc và xác minh cùng một state Singleton.
     """
-    print_header("DEMONSTRATION: Concurrent State Access")
+    print_header("DEMO: Truy Cập State Đồng Thời")
 
-    # Reset and set initial state
+    # Reset và đặt state ban đầu
     ThreadSafeSingleton.reset_instance()
     singleton = ThreadSafeSingleton.get_instance()
 
-    print("Testing concurrent read access to singleton state...\n")
+    print("Đang test truy cập đọc đồng thời vào state Singleton...\n")
 
     results: List[bool] = []
     lock = threading.Lock()
 
     def verify_state(thread_num: int):
-        """Each thread verifies it sees the correct state."""
+        """Mỗi thread xác minh nó thấy state đúng."""
         instance = ThreadSafeSingleton.get_instance()
         info = instance.get_instance_info()
 
-        # Verify instance ID matches
+        # Xác minh instance ID khớp
         expected_id = id(singleton)
         actual_id = info['instance_id']
         is_correct = (expected_id == actual_id)
@@ -124,10 +124,10 @@ def demonstrate_concurrent_state_access():
         with lock:
             results.append(is_correct)
 
-        print(f"  Thread {thread_num:2d}: Verified instance ID {'✓' if is_correct else '✗'}")
+        print(f"  Thread {thread_num:2d}: Đã xác minh instance ID {'✓' if is_correct else '✗'}")
 
-    # Create and run threads
-    print("Starting 15 threads to verify state...\n")
+    # Tạo và chạy thread
+    print("Đang khởi động 15 thread để xác minh state...\n")
     threads = [threading.Thread(target=verify_state, args=(i,)) for i in range(15)]
 
     for thread in threads:
@@ -135,56 +135,56 @@ def demonstrate_concurrent_state_access():
     for thread in threads:
         thread.join()
 
-    # Check results
-    print(f"\nResults:")
-    print(f"  Total verifications: {len(results)}")
-    print(f"  Successful: {sum(results)}")
-    print(f"  Failed: {len(results) - sum(results)}")
-    print(f"  All correct: {all(results)}")
+    # Kiểm tra kết quả
+    print(f"\nKết quả:")
+    print(f"  Tổng số lần xác minh: {len(results)}")
+    print(f"  Thành công: {sum(results)}")
+    print(f"  Thất bại: {len(results) - sum(results)}")
+    print(f"  Tất cả đều đúng: {all(results)}")
 
     if all(results):
-        print("\n✓ SUCCESS: All threads saw consistent state!\n")
+        print("\n✓ THÀNH CÔNG: Tất cả thread thấy state nhất quán!\n")
     else:
-        print("\n✗ FAILURE: Some threads saw inconsistent state.\n")
+        print("\n✗ THẤT BẠI: Một số thread thấy state không nhất quán.\n")
 
 
 def demonstrate_performance_impact():
     """
-    Demonstrate the performance impact of thread-safe locking.
+    Demo về tác động performance của thread-safe locking.
 
-    Compares access time for singleton instance.
+    So sánh thời gian truy cập cho Singleton instance.
     """
-    print_header("DEMONSTRATION: Performance Considerations")
+    print_header("DEMO: Cân Nhắc về Performance")
 
     ThreadSafeSingleton.reset_instance()
 
-    print("Measuring access time for ThreadSafeSingleton...\n")
+    print("Đang đo thời gian truy cập cho ThreadSafeSingleton...\n")
 
-    # Warm up
+    # Khởi động
     ThreadSafeSingleton.get_instance()
 
-    # Measure sequential access
+    # Đo truy cập tuần tự
     iterations = 10000
     start = time.time()
     for _ in range(iterations):
         ThreadSafeSingleton.get_instance()
     elapsed = time.time() - start
 
-    print(f"Sequential access ({iterations} iterations):")
-    print(f"  Total time: {elapsed:.4f} seconds")
-    print(f"  Time per access: {(elapsed / iterations) * 1000000:.2f} microseconds")
-    print(f"  Accesses per second: {iterations / elapsed:.0f}\n")
+    print(f"Truy cập tuần tự ({iterations} lần lặp):")
+    print(f"  Tổng thời gian: {elapsed:.4f} giây")
+    print(f"  Thời gian mỗi lần truy cập: {(elapsed / iterations) * 1000000:.2f} microseconds")
+    print(f"  Số lần truy cập mỗi giây: {iterations / elapsed:.0f}\n")
 
-    print("Note: After first creation, access is very fast!")
-    print("  The double-checked locking pattern minimizes overhead.")
-    print("  First check avoids lock acquisition in the common case.\n")
+    print("Lưu ý: Sau lần tạo đầu tiên, truy cập rất nhanh!")
+    print("  Double-checked locking pattern giảm thiểu overhead.")
+    print("  Kiểm tra lần 1 tránh acquire lock trong trường hợp thông thường.\n")
 
 
 def run_all_threading_demos():
-    """Run all threading demonstrations in sequence."""
+    """Chạy tất cả các demo về threading theo thứ tự."""
     print("\n")
     print("*" * 60)
-    print("  THREADING DEMONSTRATIONS")
+    print("  DEMO VỀ THREADING")
     print("*" * 60)
 
     demonstrate_thread_safe_access()
@@ -192,11 +192,11 @@ def run_all_threading_demos():
     demonstrate_performance_impact()
 
     print("=" * 60)
-    print("  All threading demonstrations completed successfully!")
+    print("  Tất cả demo về threading đã hoàn thành thành công!")
     print("=" * 60)
     print()
 
 
 if __name__ == "__main__":
-    # Run demonstrations when module is executed directly
+    # Chạy demo khi module được thực thi trực tiếp
     run_all_threading_demos()

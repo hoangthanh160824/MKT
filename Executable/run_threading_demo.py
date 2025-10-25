@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 """
-Threading Demonstration Runner
+Chương Trình Demo về Threading
 
-This script demonstrates thread-safety of singleton implementations
-by creating multiple concurrent threads that access singletons.
+Script này demo về thread-safety của các implementation Singleton
+bằng cách tạo nhiều thread đồng thời truy cập Singleton.
 
-Run this to see how ThreadSafeSingleton handles concurrent access!
+Chạy script này để thấy ThreadSafeSingleton xử lý truy cập đồng thời như thế nào!
 """
 
 import sys
 from pathlib import Path
 
-# Add project root to path
+# Thêm project root vào path
 project_root = Path(__file__).parent.parent
 sys.path.insert(0, str(project_root))
 
@@ -19,50 +19,50 @@ from Source.demos.demo_threading import run_all_threading_demos
 
 
 def main():
-    """Main entry point for threading demonstrations."""
+    """Điểm khởi đầu chính cho demo về threading."""
     print("\n" + "=" * 70)
-    print("  SINGLETON PATTERN DEMONSTRATION - Thread Safety")
+    print("  DEMO VỀ SINGLETON PATTERN - Thread Safety")
     print("=" * 70)
-    print("\nThis demonstration will show you:")
-    print("  • How multiple threads can safely access the same singleton")
-    print("  • The importance of thread-safe implementation")
-    print("  • Performance characteristics of thread-safe singletons")
-    print("\nYou'll see output from multiple threads running concurrently!\n")
+    print("\nDemo này sẽ cho bạn thấy:")
+    print("  • Nhiều thread có thể truy cập cùng một Singleton một cách an toàn như thế nào")
+    print("  • Tầm quan trọng của implementation thread-safe")
+    print("  • Đặc điểm về performance của Singleton thread-safe")
+    print("\nBạn sẽ thấy output từ nhiều thread chạy đồng thời!\n")
 
-    input("Press Enter to start the threading demonstrations...")
+    input("Nhấn Enter để bắt đầu demo về threading...")
 
     try:
         run_all_threading_demos()
 
         print("\n" + "=" * 70)
-        print("  KEY TAKEAWAYS")
+        print("  ĐIỂM CHÍNH CẦN GHI NHỚ")
         print("=" * 70)
-        print("\n1. Thread Safety is Critical:")
-        print("   → Without proper locking, multiple instances can be created")
-        print("   → Race conditions occur when threads access simultaneously\n")
+        print("\n1. Thread Safety Rất Quan Trọng:")
+        print("   → Không có locking đúng cách, nhiều instance có thể được tạo ra")
+        print("   → Race condition xảy ra khi các thread truy cập đồng thời\n")
 
         print("2. Double-Checked Locking:")
-        print("   → First check: Fast path when instance exists (no lock)")
-        print("   → Acquire lock: Only when instance doesn't exist")
-        print("   → Second check: Prevent race condition between threads\n")
+        print("   → Kiểm tra lần 1: Đường đi nhanh khi instance tồn tại (không lock)")
+        print("   → Acquire lock: Chỉ khi instance chưa tồn tại")
+        print("   → Kiểm tra lần 2: Ngăn chặn race condition giữa các thread\n")
 
         print("3. Performance:")
-        print("   → After first creation, access is extremely fast")
-        print("   → Lock overhead only on first creation")
-        print("   → Suitable for production use\n")
+        print("   → Sau lần tạo đầu tiên, truy cập cực kỳ nhanh")
+        print("   → Lock overhead chỉ ở lần tạo đầu tiên")
+        print("   → Phù hợp cho môi trường production\n")
 
-        print("4. When to Use:")
-        print("   → Always use ThreadSafeSingleton in production")
-        print("   → BasicSingleton only for single-threaded apps or learning\n")
+        print("4. Khi Nào Nên Dùng:")
+        print("   → Luôn dùng ThreadSafeSingleton trong production")
+        print("   → BasicSingleton chỉ cho ứng dụng single-thread hoặc học tập\n")
 
         print("=" * 70)
-        print("\nNext Steps:")
-        print("  • Study 'Source/singletons/thread_safe_singleton.py'")
-        print("  • Read about double-checked locking in Doc/implementation_guide.md")
-        print("  • Try running with different thread counts\n")
+        print("\nBước Tiếp Theo:")
+        print("  • Nghiên cứu 'Source/singletons/thread_safe_singleton.py'")
+        print("  • Đọc về double-checked locking trong Doc/implementation_guide.md")
+        print("  • Thử chạy với số lượng thread khác nhau\n")
 
     except Exception as e:
-        print(f"\n✗ Error running demonstrations: {e}")
+        print(f"\n✗ Lỗi khi chạy demo: {e}")
         import traceback
         traceback.print_exc()
         return 1

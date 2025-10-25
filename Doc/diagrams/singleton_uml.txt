@@ -1,21 +1,15 @@
-Singleton UML Class Diagram (Text Representation)
+```mermaid
+classDiagram
+    class BasicSingleton {
+        <<Singleton>>
+        - _instance: BasicSingleton
+        - created_at: datetime
+        - access_count: int
+        + __new__(cls) BasicSingleton
+        + get_instance() BasicSingleton
+        + reset_instance() None
+        + get_instance_info() dict
+    }
 
-┌─────────────────────────────────┐
-│       <<Singleton>>             │
-│      BasicSingleton             │
-├─────────────────────────────────┤
-│ - _instance: BasicSingleton     │
-│ - created_at: datetime          │
-│ - access_count: int             │
-├─────────────────────────────────┤
-│ + __new__(cls): BasicSingleton  │
-│ + get_instance(): BasicSingleton│
-│ + reset_instance(): None        │
-│ + get_instance_info(): dict     │
-└─────────────────────────────────┘
-
-Key Points:
-- _instance is class variable (shared across all "instances")
-- __new__ controls object creation
-- get_instance() provides explicit access
-- Only ONE instance exists at runtime
+    note for BasicSingleton "Điểm Chính:\n- _instance là class variable (được chia sẻ qua tất cả 'instance')\n- __new__ kiểm soát việc tạo object\n- get_instance() cung cấp truy cập tường minh\n- Chỉ có MỘT instance tồn tại lúc runtime"
+```

@@ -1,17 +1,17 @@
 """
-Basic Singleton Implementation
+Implementation Singleton Cơ Bản
 
-This module demonstrates the classic singleton pattern using Python's __new__ method.
-This is the simplest approach to implementing singleton, but it is NOT thread-safe.
+Module này demo về classic Singleton pattern sử dụng phương thức __new__ của Python.
+Đây là cách đơn giản nhất để implement Singleton, nhưng KHÔNG thread-safe.
 
-Use this implementation for:
-- Educational purposes to understand the core concept
-- Single-threaded applications
-- Situations where thread-safety is guaranteed by external means
+Dùng implementation này cho:
+- Mục đích học tập để hiểu khái niệm cốt lõi
+- Ứng dụng single-threaded
+- Trường hợp thread-safety được đảm bảo bởi phương tiện bên ngoài
 
-Do NOT use this for:
-- Multi-threaded applications
-- Production code without thread-safety analysis
+KHÔNG dùng cho:
+- Ứng dụng multi-threaded
+- Code production mà không phân tích thread-safety
 """
 
 from datetime import datetime
@@ -20,51 +20,51 @@ from typing import Optional
 
 class BasicSingleton:
     """
-    Classic singleton implementation using __new__ method.
+    Classic Singleton implementation sử dụng phương thức __new__.
 
-    This implementation ensures only one instance exists by controlling
-    object creation at the __new__ level. The __new__ method is called
-    before __init__ and is responsible for creating the actual instance.
+    Implementation này đảm bảo chỉ có một instance tồn tại bằng cách kiểm soát
+    việc tạo object ở cấp độ __new__. Phương thức __new__ được gọi
+    trước __init__ và chịu trách nhiệm tạo instance thực tế.
 
     Pattern:
-    1. Store the single instance as a class variable (_instance)
-    2. Override __new__ to check if instance already exists
-    3. If instance exists, return it; otherwise create new one
-    4. Provide class method get_instance() for explicit access
+    1. Lưu single instance như một class variable (_instance)
+    2. Override __new__ để kiểm tra xem instance đã tồn tại chưa
+    3. Nếu instance tồn tại, trả về nó; nếu không thì tạo mới
+    4. Cung cấp class method get_instance() để truy cập tường minh
 
     Attributes:
-        _instance: Class variable storing the singleton instance
-        created_at: Timestamp when the instance was created
-        access_count: Counter tracking how many times instance was accessed
+        _instance: Class variable lưu trữ Singleton instance
+        created_at: Timestamp khi instance được tạo
+        access_count: Counter theo dõi số lần instance được truy cập
 
-    Thread Safety: ❌ NOT thread-safe
-        Multiple threads calling get_instance() simultaneously may create
-        multiple instances before any thread stores it in _instance.
+    Thread Safety: ❌ KHÔNG thread-safe
+        Nhiều thread gọi get_instance() đồng thời có thể tạo ra
+        nhiều instance trước khi bất kỳ thread nào lưu nó vào _instance.
     """
 
-    # Class variable to store the single instance
+    # Class variable để lưu trữ single instance
     _instance: Optional['BasicSingleton'] = None
 
     def __new__(cls):
         """
-        Control instance creation.
+        Kiểm soát việc tạo instance.
 
-        This method is called BEFORE __init__ and is responsible for
-        actually creating the instance object. By overriding it, we can
-        prevent multiple instances from being created.
+        Phương thức này được gọi TRƯỚC __init__ và chịu trách nhiệm
+        thực sự tạo ra instance object. Bằng cách override nó, chúng ta có thể
+        ngăn chặn nhiều instance được tạo ra.
 
         Returns:
-            The singleton instance (existing or newly created)
+            Singleton instance (đã tồn tại hoặc mới tạo)
 
-        How it works:
-        1. Check if _instance already exists
-        2. If yes, return existing instance
-        3. If no, call parent __new__ to create instance and store it
+        Cách hoạt động:
+        1. Kiểm tra xem _instance đã tồn tại chưa
+        2. Nếu có, trả về instance hiện tại
+        3. Nếu chưa, gọi parent __new__ để tạo instance và lưu trữ nó
         """
         if cls._instance is None:
-            # Create new instance using parent class __new__
+            # Tạo instance mới sử dụng parent class __new__
             cls._instance = super().__new__(cls)
-            # Initialize instance attributes
+            # Khởi tạo instance attributes
             cls._instance.created_at = datetime.now()
             cls._instance.access_count = 0
         return cls._instance
@@ -72,19 +72,19 @@ class BasicSingleton:
     @classmethod
     def get_instance(cls) -> 'BasicSingleton':
         """
-        Get the singleton instance (preferred access method).
+        Lấy Singleton instance (phương thức truy cập ưu tiên).
 
-        This is the recommended way to access the singleton instance.
-        Using a class method makes the singleton pattern explicit and
-        provides a clear API.
+        Đây là cách được khuyến nghị để truy cập Singleton instance.
+        Sử dụng class method làm cho Singleton pattern rõ ràng và
+        cung cấp API rõ ràng.
 
         Returns:
-            The singleton instance
+            Singleton instance
 
         Example:
             >>> singleton1 = BasicSingleton.get_instance()
             >>> singleton2 = BasicSingleton.get_instance()
-            >>> assert id(singleton1) == id(singleton2)  # Same instance!
+            >>> assert id(singleton1) == id(singleton2)  # Cùng một instance!
         """
         if cls._instance is None:
             cls._instance = cls()
@@ -94,27 +94,27 @@ class BasicSingleton:
     @classmethod
     def reset_instance(cls) -> None:
         """
-        Reset the singleton instance (for testing purposes only).
+        Reset Singleton instance (chỉ cho mục đích testing).
 
-        WARNING: This method should ONLY be used in tests to reset state
-        between test cases. Never use this in production code.
+        CẢNH BÁO: Phương thức này CHỈ nên được dùng trong test để reset state
+        giữa các test case. Đừng bao giờ dùng trong code production.
 
         Post-condition:
-            _instance is set to None
-            Next get_instance() call will create a new instance
+            _instance được set thành None
+            Lần gọi get_instance() tiếp theo sẽ tạo instance mới
         """
         cls._instance = None
 
     def get_instance_info(self) -> dict:
         """
-        Get information about this singleton instance.
+        Lấy thông tin về Singleton instance này.
 
         Returns:
-            Dictionary containing:
-                - instance_id: Unique ID of this instance (via id())
-                - created_at: When the instance was created
-                - access_count: How many times get_instance() was called
-                - class_name: Name of the singleton class
+            Dictionary chứa:
+                - instance_id: ID duy nhất của instance này (qua id())
+                - created_at: Khi nào instance được tạo
+                - access_count: Số lần get_instance() được gọi
+                - class_name: Tên của Singleton class
 
         Example:
             >>> singleton = BasicSingleton.get_instance()
@@ -129,36 +129,36 @@ class BasicSingleton:
         }
 
     def __str__(self) -> str:
-        """String representation of the singleton."""
+        """String representation của Singleton."""
         return f"BasicSingleton(id={id(self)}, access_count={self.access_count})"
 
     def __repr__(self) -> str:
-        """Detailed representation of the singleton."""
+        """Detailed representation của Singleton."""
         return (f"BasicSingleton(id={id(self)}, "
                 f"created_at={self.created_at.isoformat()}, "
                 f"access_count={self.access_count})")
 
 
-# Module-level convenience function
+# Hàm tiện ích ở cấp module
 def get_basic_singleton() -> BasicSingleton:
     """
-    Module-level function to get the singleton instance.
+    Hàm cấp module để lấy Singleton instance.
 
-    This demonstrates that singletons can be accessed at module level,
-    making them similar to module-level variables but with lazy initialization.
+    Điều này chứng minh rằng Singleton có thể được truy cập ở cấp module,
+    làm cho chúng tương tự như biến cấp module nhưng với lazy initialization.
 
     Returns:
-        The BasicSingleton instance
+        BasicSingleton instance
     """
     return BasicSingleton.get_instance()
 
 
 if __name__ == "__main__":
-    # Quick self-test
+    # Self-test nhanh
     print("BasicSingleton Self-Test")
     print("=" * 50)
 
-    # Test 1: Multiple calls return same instance
+    # Test 1: Nhiều lần gọi trả về cùng instance
     s1 = BasicSingleton.get_instance()
     s2 = BasicSingleton.get_instance()
     s3 = BasicSingleton()
@@ -166,9 +166,9 @@ if __name__ == "__main__":
     print(f"Instance 1 ID: {id(s1)}")
     print(f"Instance 2 ID: {id(s2)}")
     print(f"Instance 3 ID: {id(s3)}")
-    print(f"All same instance: {id(s1) == id(s2) == id(s3)}")
+    print(f"Tất cả đều là cùng instance: {id(s1) == id(s2) == id(s3)}")
 
-    # Test 2: Instance info
-    print(f"\nInstance Info: {s1.get_instance_info()}")
+    # Test 2: Thông tin instance
+    print(f"\nThông tin Instance: {s1.get_instance_info()}")
 
-    print("\n✓ BasicSingleton working correctly (single-threaded)")
+    print("\n✓ BasicSingleton hoạt động đúng (single-threaded)")

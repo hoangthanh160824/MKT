@@ -1,44 +1,45 @@
-Singleton Instance Creation Sequence Diagram (Text Representation)
+```mermaid
+sequenceDiagram
+    participant T1 as Thread 1
+    participant T2 as Thread 2
+    participant S as Singleton Class
 
-Thread-Safe Singleton with Double-Checked Locking:
+    Note over T1,S: Thread-Safe Singleton với Double-Checked Locking
 
-Thread 1              Thread 2              Singleton Class
-   |                     |                         |
-   |  get_instance()     |                         |
-   |---------------------|------------------------>|
-   |                     |                         |
-   | Check: _instance == None? (First check - no lock)
-   |                     |                         |
-   | Yes, acquire lock   |                         |
-   |<--------------------|-------------------------|
-   |                     |                         |
-   |                     | get_instance()          |
-   |                     |------------------------>|
-   |                     |                         |
-   |                     | Check: _instance == None? (Waiting for lock)
-   |                     |                         |
-   | Check: _instance == None? (Second check - with lock)
-   |                     |                         |
-   | Yes, create instance|                         |
-   |<--------------------|-------------------------|
-   |                     |                         |
-   | Release lock        |                         |
-   |---------------------|------------------------>|
-   |                     |                         |
-   | Return instance     |                         |
-   |<--------------------|-------------------------|
-   |                     |                         |
-   |                     | Acquire lock            |
-   |                     |<------------------------|
-   |                     |                         |
-   |                     | Check: _instance == None? (Second check)
-   |                     |                         |
-   |                     | No! Instance exists     |
-   |                     |                         |
-   |                     | Release lock            |
-   |                     |------------------------>|
-   |                     |                         |
-   |                     | Return existing instance|
-   |                     |<------------------------|
+    T1->>S: get_instance()
+    Note over T1,S: Kiểm tra lần 1: _instance == None? (không lock)
 
-Result: Both threads get the SAME instance!
+    activate S
+    S-->>T1: _instance is None
+    deactivate S
+
+    Note over T1: Acquire lock
+    activate T1
+
+    T2->>S: get_instance()
+    Note over T2,S: Đợi lock...
+
+    Note over T1,S: Kiểm tra lần 2: _instance == None? (với lock)
+    S-->>T1: Vẫn None, tạo instance
+
+    Note over T1: Tạo instance
+    S-->>T1: Instance đã tạo
+
+    Note over T1: Release lock
+    deactivate T1
+
+    S->>T1: Trả về instance
+
+    Note over T2: Acquire lock
+    activate T2
+
+    Note over T2,S: Kiểm tra lần 2: _instance == None? (với lock)
+    S-->>T2: Không! Instance đã tồn tại
+
+    Note over T2: Release lock
+    deactivate T2
+
+    S->>T2: Trả về instance hiện có
+
+    Note over T1,T2: ✅ Kết quả: Cả hai thread đều nhận CÙNG MỘT instance!
+```
