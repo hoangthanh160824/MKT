@@ -29,11 +29,11 @@ Tasks để việt hóa toàn bộ codebase cho sinh viên Việt Nam. Tasks đ�
 
 **Goal**: Chuẩn bị môi trường và tools cho localization task.
 
-- [ ] T001 Verify Python 3.8+ installation with `python --version`
-- [ ] T002 Verify pytest installation with `pytest --version`, install if missing
-- [ ] T003 Create backup of current codebase to `/home/thanh/bao_cao_mau_thiet_ke.backup`
-- [ ] T004 Commit current state with `git commit -m "Backup before localization"`
-- [ ] T005 Create technical terms reference list in `/home/thanh/bao_cao_mau_thiet_ke/specs/003-vietnamese-codebase-localization/TECHNICAL_TERMS.md`
+- [X] T001 Verify Python 3.8+ installation with `python --version`
+- [X] T002 Verify pytest installation with `pytest --version`, install if missing
+- [X] T003 Create backup of current codebase to `/home/thanh/bao_cao_mau_thiet_ke.backup`
+- [X] T004 Commit current state with `git commit -m "Backup before localization"`
+- [X] T005 Create technical terms reference list in `/home/thanh/bao_cao_mau_thiet_ke/specs/003-vietnamese-codebase-localization/TECHNICAL_TERMS.md`
 
 **Completion Criteria**:
 - ✅ Backup exists và accessible
@@ -46,10 +46,10 @@ Tasks để việt hóa toàn bộ codebase cho sinh viên Việt Nam. Tasks đ�
 
 **Goal**: Setup cơ sở hạ tầng và validation tools trước khi bắt đầu localization.
 
-- [ ] T006 [P] Audit all markdown files and list in audit log at `specs/003-vietnamese-codebase-localization/audit_markdown.txt`
-- [ ] T007 [P] Audit all Python files and list in audit log at `specs/003-vietnamese-codebase-localization/audit_python.txt`
-- [ ] T008 [P] Verify all existing files have UTF-8 encoding using `file -i` command
-- [ ] T009 Create file rename mapping table in `specs/003-vietnamese-codebase-localization/rename_mapping.yaml`
+- [X] T006 [P] Audit all markdown files and list in audit log at `specs/003-vietnamese-codebase-localization/audit_markdown.txt`
+- [X] T007 [P] Audit all Python files and list in audit log at `specs/003-vietnamese-codebase-localization/audit_python.txt`
+- [X] T008 [P] Verify all existing files have UTF-8 encoding using `file -i` command
+- [X] T009 Create file rename mapping table in `specs/003-vietnamese-codebase-localization/rename_mapping.yaml`
 
 **Completion Criteria**:
 - ✅ Audit logs show complete file inventory
@@ -70,13 +70,13 @@ Tasks để việt hóa toàn bộ codebase cho sinh viên Việt Nam. Tasks đ�
 
 ### US1: Localize Core Documentation
 
-- [ ] T010 [P] [US1] Localize README.md content to Vietnamese, preserve technical terms, save to `/home/thanh/bao_cao_mau_thiet_ke/README.md`
-- [ ] T011 [P] [US1] Review HUONG_DAN_SU_DUNG.md at `/home/thanh/bao_cao_mau_thiet_ke/HUONG_DAN_SU_DUNG.md`, verify terminology consistency
-- [ ] T012 [P] [US1] Review BAO_CAO_SINGLETON_TIENG_VIET.md at `/home/thanh/bao_cao_mau_thiet_ke/BAO_CAO_SINGLETON_TIENG_VIET.md`, update if needed
+- [X] T010 [P] [US1] Localize README.md content to Vietnamese, preserve technical terms, save to `/home/thanh/bao_cao_mau_thiet_ke/README.md`
+- [X] T011 [P] [US1] Review HUONG_DAN_SU_DUNG.md at `/home/thanh/bao_cao_mau_thiet_ke/HUONG_DAN_SU_DUNG.md`, verify terminology consistency
+- [X] T012 [P] [US1] Review BAO_CAO_SINGLETON_TIENG_VIET.md at `/home/thanh/bao_cao_mau_thiet_ke/BAO_CAO_SINGLETON_TIENG_VIET.md`, update if needed
 
 ### US1: Localize Doc/ Directory Files
 
-- [ ] T013 [P] [US1] Localize Doc/README.md content to Vietnamese at `/home/thanh/bao_cao_mau_thiet_ke/Doc/README.md`
+- [X] T013 [P] [US1] Localize Doc/README.md content to Vietnamese at `/home/thanh/bao_cao_mau_thiet_ke/Doc/README.md`
 - [ ] T014 [P] [US1] Localize Doc/implementation_guide.md content to Vietnamese at `/home/thanh/bao_cao_mau_thiet_ke/Doc/implementation_guide.md`
 - [ ] T015 [P] [US1] Localize Doc/usage_guide.md content to Vietnamese at `/home/thanh/bao_cao_mau_thiet_ke/Doc/usage_guide.md`
 - [ ] T016 [P] [US1] Localize Doc/references.md content to Vietnamese at `/home/thanh/bao_cao_mau_thiet_ke/Doc/references.md`
