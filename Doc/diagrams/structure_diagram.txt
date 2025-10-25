@@ -1,0 +1,59 @@
+Project Structure Diagram
+
+bao_cao_mau_thiet_ke/
+│
+├── Source/                     Core implementations
+│   ├── singletons/             Singleton pattern classes
+│   │   ├── basic_singleton.py      ← Classic approach
+│   │   ├── thread_safe_singleton.py← Production-ready
+│   │   ├── metaclass_singleton.py  ← Advanced pattern
+│   │   ├── database_manager.py     ← Practical example
+│   │   └── config_manager.py       ← Practical example
+│   │
+│   ├── demos/                  Demonstration modules
+│   │   ├── demo_basic.py          ← Basic behavior
+│   │   ├── demo_threading.py      ← Thread-safety
+│   │   └── demo_database.py       ← Real-world use
+│   │
+│   └── utils/                  Utilities
+│       └── logger.py             ← Module-level singleton
+│
+├── Executable/                 Runnable scripts ★ START HERE
+│   ├── run_all_demos.py          ← Master runner
+│   ├── run_basic_demo.py         ← Individual demos
+│   ├── run_threading_demo.py
+│   └── run_database_demo.py
+│
+├── Database/                   Database files
+│   ├── init_database.sql         ← Schema
+│   ├── sample_data.sql           ← Sample data
+│   ├── singleton_demo.db         ← SQLite DB (created)
+│   └── scripts/
+│       ├── create_schema.py
+│       └── populate_data.py
+│
+├── Doc/                        Documentation ★ READ THIS
+│   ├── README.md                 ← Start here
+│   ├── singleton_pattern.md      ← Theory
+│   ├── implementation_guide.md   ← How to implement
+│   ├── usage_guide.md            ← Best practices
+│   ├── references.md             ← More resources
+│   └── diagrams/
+│       ├── singleton_uml.txt
+│       ├── sequence_diagram.txt
+│       └── structure_diagram.txt (this file)
+│
+├── tests/                      Testing examples
+│   ├── test_basic_singleton.py
+│   ├── test_thread_safety.py
+│   └── test_database_manager.py
+│
+├── README.md                   Project overview
+└── requirements.txt            Dependencies
+
+Learning Path:
+1. Read Doc/README.md
+2. Run Executable/run_all_demos.py
+3. Study Source/singletons/ code
+4. Read Doc/singleton_pattern.md
+5. Practice with exercises

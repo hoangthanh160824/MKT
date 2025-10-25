@@ -1,0 +1,9 @@
+# Optional dependencies for testing and development
+# Core functionality requires only Python 3.8+ standard library
+
+# Testing
+pytest>=7.0.0
+pytest-xdist>=2.5.0
+
+# Code Quality (optional)
+ruff>=0.1.0

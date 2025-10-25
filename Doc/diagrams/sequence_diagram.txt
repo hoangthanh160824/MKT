@@ -1,0 +1,44 @@
+Singleton Instance Creation Sequence Diagram (Text Representation)
+
+Thread-Safe Singleton with Double-Checked Locking:
+
+Thread 1              Thread 2              Singleton Class
+   |                     |                         |
+   |  get_instance()     |                         |
+   |---------------------|------------------------>|
+   |                     |                         |
+   | Check: _instance == None? (First check - no lock)
+   |                     |                         |
+   | Yes, acquire lock   |                         |
+   |<--------------------|-------------------------|
+   |                     |                         |
+   |                     | get_instance()          |
+   |                     |------------------------>|
+   |                     |                         |
+   |                     | Check: _instance == None? (Waiting for lock)
+   |                     |                         |
+   | Check: _instance == None? (Second check - with lock)
+   |                     |                         |
+   | Yes, create instance|                         |
+   |<--------------------|-------------------------|
+   |                     |                         |
+   | Release lock        |                         |
+   |---------------------|------------------------>|
+   |                     |                         |
+   | Return instance     |                         |
+   |<--------------------|-------------------------|
+   |                     |                         |
+   |                     | Acquire lock            |
+   |                     |<------------------------|
+   |                     |                         |
+   |                     | Check: _instance == None? (Second check)
+   |                     |                         |
+   |                     | No! Instance exists     |
+   |                     |                         |
+   |                     | Release lock            |
+   |                     |------------------------>|
+   |                     |                         |
+   |                     | Return existing instance|
+   |                     |<------------------------|
+
+Result: Both threads get the SAME instance!
